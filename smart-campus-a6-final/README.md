@@ -37,5 +37,5 @@ fixed current time 09:00. No backend, login, database, real personal data or API
 
 The repository has two commits: `baseline` (Practice #11 Bolt export, start + end form, 58 tests)
 and `final` (this version, 93 tests). The intermediate development stages (feature, contract
-alignment, review tests, fixes) are described in Appendix B of `report/A6_Aitkhozha_Ilyas_Report.pdf`;
+alignment, review tests, fixes) 
 their raw outputs are in `evidence/`.
