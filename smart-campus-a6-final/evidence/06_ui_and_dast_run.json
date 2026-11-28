@@ -1,0 +1,173 @@
+[
+ {
+  "id": "T1",
+  "input": [
+   "12:00",
+   "60",
+   false
+  ],
+  "shown": "Available: the room is free for this time slot. (reason=OK)",
+  "bookings": [
+   "14:00–15:00 (B2)",
+   "10:00–11:00 (B1)"
+  ]
+ },
+ {
+  "id": "T2",
+  "input": [
+   "10:30",
+   "60",
+   false
+  ],
+  "shown": "Unavailable: this time overlaps with an existing booking. (reason=OVERLAP)",
+  "bookings": [
+   "14:00–15:00 (B2)",
+   "10:00–11:00 (B1)"
+  ]
+ },
+ {
+  "id": "T3",
+  "input": [
+   "12:00",
+   "60",
+   true
+  ],
+  "shown": "Unavailable: this room is blocked and cannot be booked right now. (reason=ROOM_BLOCKED)",
+  "bookings": [
+   "14:00–15:00 (B2)",
+   "10:00–11:00 (B1)"
+  ]
+ },
+ {
+  "id": "T4",
+  "input": [
+   "12:00",
+   "0",
+   false
+  ],
+  "shown": "Duration must be greater than 0 minutes. (reason=DURATION_TOO_SHORT)",
+  "bookings": [
+   "14:00–15:00 (B2)",
+   "10:00–11:00 (B1)"
+  ]
+ },
+ {
+  "id": "T5",
+  "input": [
+   "12:00",
+   "121",
+   false
+  ],
+  "shown": "Duration can be at most 120 minutes. (reason=DURATION_TOO_LONG)",
+  "bookings": [
+   "14:00–15:00 (B2)",
+   "10:00–11:00 (B1)"
+  ]
+ },
+ {
+  "id": "T6",
+  "input": [
+   "08:00",
+   "30",
+   false
+  ],
+  "shown": "This start time is not in the future. Choose a later start time. (reason=IN_THE_PAST)",
+  "bookings": [
+   "14:00–15:00 (B2)",
+   "10:00–11:00 (B1)"
+  ]
+ },
+ {
+  "id": "T7",
+  "input": [
+   "11:00",
+   "60",
+   false
+  ],
+  "shown": "Available: the room is free for this time slot. (reason=OK)",
+  "bookings": [
+   "14:00–15:00 (B2)",
+   "10:00–11:00 (B1)"
+  ]
+ },
+ {
+  "id": "T8",
+  "bookings_after_T1_T7": [
+   "14:00–15:00 (B2)",
+   "10:00–11:00 (B1)"
+  ]
+ },
+ {
+  "id": "D1",
+  "start": "<img src=x onerror=alert(1)>",
+  "duration": "60",
+  "shown": "Enter a valid start time (HH:MM). (reason=INVALID_START_TIME)",
+  "html_children_in_result": 0
+ },
+ {
+  "id": "D2",
+  "start": "<script>alert(1)</script>",
+  "duration": "60",
+  "shown": "Enter a valid start time (HH:MM). (reason=INVALID_START_TIME)",
+  "html_children_in_result": 0
+ },
+ {
+  "id": "D3",
+  "start": "12:00' OR '1'='1",
+  "duration": "60",
+  "shown": "Enter a valid start time (HH:MM). (reason=INVALID_START_TIME)",
+  "html_children_in_result": 0
+ },
+ {
+  "id": "D4",
+  "start": "12:00",
+  "duration": "60<b>",
+  "shown": "Enter the duration as a whole number of minutes. (reason=INVALID_DURATION)",
+  "html_children_in_result": 0
+ },
+ {
+  "id": "D5",
+  "start": "",
+  "duration": "60",
+  "shown": "Enter a valid start time (HH:MM). (reason=INVALID_START_TIME)",
+  "html_children_in_result": 0
+ },
+ {
+  "id": "D6",
+  "start": "12:00",
+  "duration": "",
+  "shown": "Enter the duration as a whole number of minutes. (reason=INVALID_DURATION)",
+  "html_children_in_result": 0
+ },
+ {
+  "id": "D7",
+  "start": "12:00",
+  "duration": "-5",
+  "shown": "Duration must be greater than 0 minutes. (reason=DURATION_TOO_SHORT)",
+  "html_children_in_result": 0
+ },
+ {
+  "id": "D8",
+  "start": "12:00",
+  "duration": "1e2",
+  "shown": "Enter the duration as a whole number of minutes. (reason=INVALID_DURATION)",
+  "html_children_in_result": 0
+ },
+ {
+  "id": "D9",
+  "start": "9999999999999999999999999999999999999999...",
+  "duration": "60",
+  "shown": "Enter a valid start time (HH:MM). (reason=INVALID_START_TIME)",
+  "html_children_in_result": 0
+ },
+ {
+  "id": "runtime",
+  "alert_dialogs": [],
+  "page_errors": []
+ },
+ {
+  "id": "mobile375",
+  "scrollWidth": 375,
+  "innerWidth": 375
+ }
+]

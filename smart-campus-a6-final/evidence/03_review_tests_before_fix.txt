@@ -1,0 +1,77 @@
+# BEFORE fix: review regression tests - commit 33d242b - 2026-11-28 09:51 +05
+
+$ TZ=Asia/Almaty npx vitest run tests/review.test.js
+   × F-04 one source of truth for "now" > the past check agrees with the real instant when now carries a UTC suffix 13ms
+   × F-05 broken context fails closed instead of throwing > bookings = null -> Unavailable / INVALID_BOOKING_DATA 3ms
+     → expected [Function] to not throw an error but 'TypeError: bookings is not iterable' was thrown
+   × F-05 broken context fails closed instead of throwing > bookings = undefined -> Unavailable / INVALID_BOOKING_DATA 1ms
+     → expected [Function] to not throw an error but 'TypeError: bookings is not iterable' was thrown
+   × F-05 broken context fails closed instead of throwing > nowIso missing -> Unavailable / INVALID_BOOKING_DATA 1ms
+     → expected [Function] to not throw an error but 'TypeError: Cannot read properties of …' was thrown
+   × F-05 broken context fails closed instead of throwing > nowIso unreadable -> Unavailable / INVALID_BOOKING_DATA 2ms
+   ✓ F-06 output layer > renderResult writes plain text only (no innerHTML) and sets the colour class 0ms
+   ✓ F-01 explainAvailability never rejects (checked, finding not supported) > mode normal resolves 1ms
+   ✓ F-01 explainAvailability never rejects (checked, finding not supported) > mode timeout resolves 21ms
+   ✓ F-01 explainAvailability never rejects (checked, finding not supported) > mode error resolves 0ms
+   ✓ F-01 explainAvailability never rejects (checked, finding not supported) > mode nokey resolves 0ms
+   ✓ F-01 explainAvailability never rejects (checked, finding not supported) > mode invalid resolves 0ms
+   ✓ F-01 explainAvailability never rejects (checked, finding not supported) > mode unknown-mode resolves 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { start: '14:00', past: false } to deeply equal { start: '14:00', past: true }
+    "start": "14:00",
+AssertionError: expected [Function] to not throw an error but 'TypeError: bookings is not iterable' was thrown
+"TypeError: bookings is not iterable"
+AssertionError: expected [Function] to not throw an error but 'TypeError: Cannot read properties of …' was thrown
+"TypeError: Cannot read properties of undefined (reading 'slice')"
+AssertionError: expected { available: true, …(4) } to match object { available: false, …(1) }
+      Tests  5 failed | 7 passed (12)
+
+$ TZ=America/New_York npx vitest run tests/review.test.js
+   × F-04 one source of truth for "now" > the past check agrees with the real instant when now carries a UTC suffix 10ms
+   × F-05 broken context fails closed instead of throwing > bookings = null -> Unavailable / INVALID_BOOKING_DATA 2ms
+     → expected [Function] to not throw an error but 'TypeError: bookings is not iterable' was thrown
+   × F-05 broken context fails closed instead of throwing > bookings = undefined -> Unavailable / INVALID_BOOKING_DATA 1ms
+     → expected [Function] to not throw an error but 'TypeError: bookings is not iterable' was thrown
+   × F-05 broken context fails closed instead of throwing > nowIso missing -> Unavailable / INVALID_BOOKING_DATA 1ms
+     → expected [Function] to not throw an error but 'TypeError: Cannot read properties of …' was thrown
+   × F-05 broken context fails closed instead of throwing > nowIso unreadable -> Unavailable / INVALID_BOOKING_DATA 1ms
+   ✓ F-06 output layer > renderResult writes plain text only (no innerHTML) and sets the colour class 0ms
+   ✓ F-01 explainAvailability never rejects (checked, finding not supported) > mode normal resolves 1ms
+   ✓ F-01 explainAvailability never rejects (checked, finding not supported) > mode timeout resolves 20ms
+   ✓ F-01 explainAvailability never rejects (checked, finding not supported) > mode error resolves 0ms
+   ✓ F-01 explainAvailability never rejects (checked, finding not supported) > mode nokey resolves 0ms
+   ✓ F-01 explainAvailability never rejects (checked, finding not supported) > mode invalid resolves 0ms
+   ✓ F-01 explainAvailability never rejects (checked, finding not supported) > mode unknown-mode resolves 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { start: '06:00', past: true } to deeply equal { start: '06:00', past: false }
+    "start": "06:00",
+AssertionError: expected [Function] to not throw an error but 'TypeError: bookings is not iterable' was thrown
+"TypeError: bookings is not iterable"
+AssertionError: expected [Function] to not throw an error but 'TypeError: Cannot read properties of …' was thrown
+"TypeError: Cannot read properties of undefined (reading 'slice')"
+AssertionError: expected { available: true, …(4) } to match object { available: false, …(1) }
+      Tests  5 failed | 7 passed (12)
+
+$ TZ=UTC npx vitest run tests/review.test.js
+   ✓ F-04 one source of truth for "now" > the past check agrees with the real instant when now carries a UTC suffix 2ms
+   × F-05 broken context fails closed instead of throwing > bookings = null -> Unavailable / INVALID_BOOKING_DATA 6ms
+     → expected [Function] to not throw an error but 'TypeError: bookings is not iterable' was thrown
+   × F-05 broken context fails closed instead of throwing > bookings = undefined -> Unavailable / INVALID_BOOKING_DATA 1ms
+     → expected [Function] to not throw an error but 'TypeError: bookings is not iterable' was thrown
+   × F-05 broken context fails closed instead of throwing > nowIso missing -> Unavailable / INVALID_BOOKING_DATA 0ms
+     → expected [Function] to not throw an error but 'TypeError: Cannot read properties of …' was thrown
+   × F-05 broken context fails closed instead of throwing > nowIso unreadable -> Unavailable / INVALID_BOOKING_DATA 3ms
+   ✓ F-06 output layer > renderResult writes plain text only (no innerHTML) and sets the colour class 0ms
+   ✓ F-01 explainAvailability never rejects (checked, finding not supported) > mode normal resolves 1ms
+   ✓ F-01 explainAvailability never rejects (checked, finding not supported) > mode timeout resolves 20ms
+   ✓ F-01 explainAvailability never rejects (checked, finding not supported) > mode error resolves 0ms
+   ✓ F-01 explainAvailability never rejects (checked, finding not supported) > mode nokey resolves 0ms
+   ✓ F-01 explainAvailability never rejects (checked, finding not supported) > mode invalid resolves 0ms
+   ✓ F-01 explainAvailability never rejects (checked, finding not supported) > mode unknown-mode resolves 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [Function] to not throw an error but 'TypeError: bookings is not iterable' was thrown
+"TypeError: bookings is not iterable"
+AssertionError: expected [Function] to not throw an error but 'TypeError: Cannot read properties of …' was thrown
+"TypeError: Cannot read properties of undefined (reading 'slice')"
+AssertionError: expected { available: true, …(4) } to match object { available: false, …(1) }
+      Tests  4 failed | 8 passed (12)

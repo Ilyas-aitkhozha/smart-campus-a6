@@ -1,0 +1,14 @@
+# Baseline 7972433 - 2026-11-28 09:24 +05
+$ npx vitest run
+ ✓ tests/explain.test.js (28 tests) 58ms
+ ✓ tests/regression.test.js (15 tests) 5ms
+ ✓ tests/availability.test.js (10 tests) 4ms
+ ✓ tests/invalid-input.test.js (5 tests) 3ms
+ Test Files  4 passed (4)
+      Tests  58 passed (58)
+$ npm run build
+dist/index.html                 2.56 kB │ gzip: 0.94 kB
+dist/assets/index-CrkCmq0S.css  1.84 kB │ gzip: 0.75 kB
+dist/assets/index-D_mEXIVx.js   6.37 kB │ gzip: 2.59 kB
+✓ built in 93ms
+[exit 0]

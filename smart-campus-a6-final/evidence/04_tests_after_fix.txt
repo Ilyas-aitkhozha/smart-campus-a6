@@ -1,0 +1,23 @@
+# AFTER fix - commit bf6a306 + working tree - 2026-11-28 09:52 +05
+
+$ TZ=Asia/Almaty npx vitest run
+ Test Files  6 passed (6)
+      Tests  93 passed (93)
+
+$ TZ=America/New_York npx vitest run
+ Test Files  6 passed (6)
+      Tests  93 passed (93)
+
+$ TZ=UTC npx vitest run
+ Test Files  6 passed (6)
+      Tests  93 passed (93)
+
+$ npm run build
+dist/index.html                 2.48 kB │ gzip: 0.95 kB
+dist/assets/index-IQN7mPBD.css  1.85 kB │ gzip: 0.75 kB
+dist/assets/index-CmDW97lN.js   8.52 kB │ gzip: 3.28 kB
+✓ built in 490ms
+[exit 0]
+
+$ grep -rn "innerHTML\|eval(\|new Function\|bolt.new" src index.html
+src/slotView.js:1:// Assignment #06 - user-facing output. Only textContent is used (never innerHTML),
